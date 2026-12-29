@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Time Zones</string>
+    <string name="widget_name">Часовые пояса и созвон</string>
+    <string name="call_at">В %1$s</string>
+    <string name="countdown">Через %s</string>
+    <string name="more_calls">ещё %1$d</string>
+    <string name="widget_desc">Время в трёх поясах и отсчёт до ближайшего созвона</string>
+    <string name="need_access">Нажми, чтобы открыть доступ к календарю</string>
+</resources>

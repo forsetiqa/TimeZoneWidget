@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_shape"
+    android:clipToOutline="true">
+
+    <!-- Фоны циферблатов; серый центр — цвет самой плашки -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/bg_left"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:importantForAccessibility="no"
+            android:scaleType="fitXY"
+            android:src="@drawable/bg_buenos_aires" />
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+
+        <ImageView
+            android:id="@+id/bg_right"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:importantForAccessibility="no"
+            android:scaleType="fitXY"
+            android:src="@drawable/bg_moscow" />
+    </LinearLayout>
+
+    <!-- Мягкий переход от рисунков к серому центру: последняя десятая каждой боковой трети -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="9" />
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/fade_left" />
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="10" />
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/fade_right" />
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="9" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/call_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#73000000"
+            android:baselineAligned="false"
+            android:orientation="horizontal"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/need_access"
+                style="@style/CallText"
+                android:text="@string/need_access"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/call_left"
+                style="@style/CallText" />
+
+            <Chronometer
+                android:id="@+id/call_countdown"
+                style="@style/CallText" />
+
+            <TextView
+                android:id="@+id/call_right"
+                style="@style/CallText" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <TextClock
+                android:id="@+id/clock_left"
+                style="@style/Clock"
+                android:timeZone="America/Argentina/Buenos_Aires" />
+
+            <TextClock
+                android:id="@+id/clock_utc"
+                style="@style/Clock"
+                android:timeZone="UTC" />
+
+            <TextClock
+                android:id="@+id/clock_right"
+                style="@style/Clock"
+                android:timeZone="Europe/Moscow" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Подписи отдельным слоем, чтобы все три времени оставались на одной высоте -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginBottom="2dp"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/city_left"
+            style="@style/City" />
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/city_right"
+            style="@style/City" />
+    </LinearLayout>
+</FrameLayout>
