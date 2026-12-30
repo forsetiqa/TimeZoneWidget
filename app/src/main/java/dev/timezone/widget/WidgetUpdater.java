@@ -31,6 +31,8 @@ final class WidgetUpdater {
     private static final String TAG = "WidgetUpdater";
     private static final float CLOCK_SP = 30f;
     private static final float CLOCK_SP_WITH_CALL = 23f;
+    private static final float CALL_SP = 14f;
+    private static final float CITY_SP = 9f;
 
     private WidgetUpdater() {}
 
@@ -103,11 +105,25 @@ final class WidgetUpdater {
 
         float size = call || !access ? CLOCK_SP_WITH_CALL : CLOCK_SP;
         for (int id : new int[]{R.id.clock_left, R.id.clock_utc, R.id.clock_right}) {
-            v.setTextViewTextSize(id, TypedValue.COMPLEX_UNIT_SP, size);
+            textSize(c, v, id, size);
         }
+        for (int id : new int[]{R.id.need_access, R.id.call_left, R.id.call_countdown, R.id.call_right}) {
+            textSize(c, v, id, CALL_SP);
+        }
+        textSize(c, v, R.id.city_left, CITY_SP);
+        textSize(c, v, R.id.city_right, CITY_SP);
         v.setOnClickPendingIntent(android.R.id.background, PendingIntent.getActivity(c, 0,
                 new Intent(c, MainActivity.class), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
         return v;
+    }
+
+    /**
+     * Размер текста в пикселях экрана. Некоторые лаунчеры рисуют виджеты в своём масштабе,
+     * и размер в sp выходит у них мельче, чем в остальной системе.
+     */
+    private static void textSize(Context c, RemoteViews v, int id, float sp) {
+        v.setTextViewTextSize(id, TypedValue.COMPLEX_UNIT_PX,
+                TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sp, c.getResources().getDisplayMetrics()));
     }
 
     /** Пояс, фон и подпись одного циферблата. Город с рисунком не подписываем — его видно и так. */

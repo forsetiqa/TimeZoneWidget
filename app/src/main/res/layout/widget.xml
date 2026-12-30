@@ -37,7 +37,8 @@
             android:src="@drawable/bg_moscow" />
     </LinearLayout>
 
-    <!-- Мягкий переход от рисунков к серому центру: последняя десятая каждой боковой трети -->
+    <!-- Мягкий переход от рисунков к серому центру: последняя десятая каждой боковой трети.
+         Центр тоже закрашен: иначе из-за округления остаётся полоска в 1 пиксель. -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -58,7 +59,8 @@
         <FrameLayout
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_weight="10" />
+            android:layout_weight="10"
+            android:background="#FF4A4D53" />
 
         <FrameLayout
             android:layout_width="0dp"
